@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,71 +11,128 @@
   <header>
     <h1>Constanza Bustamante</h1>
     <nav>
-      <a href="#sobre-mi">Sobre mí</a>
-      <a href="#habilidades">Habilidades</a>
-      <a href="#proyectos">Proyectos</a>
-      <a href="#contacto">Contacto</a>
+      <a href="#about">About me</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#courses">Courses</a>
+      <a href="#contact">Contact</a>
     </nav>
+    <button type="button" id="toggle-theme" aria-pressed="false">Dark mode</button>
   </header>
 
   <main>
 
-    <section id="sobre-mi">
-      <h2>Sobre mí</h2>
+    <section id="about">
+      <h2>About me</h2>
       <p>
-        Soy estudiante de Ingeniería Civil en Ciencias de la Computación en la Universidad de los Andes, ingresé el 2024. Por ahora lo que más me ha llamado la atención dentro de la carrera es el desarrollo web, pero igual estoy recién partiendo así que quiero ir viendo otras áreas antes de decidirme por algo en específico.
+        I'm a Computer Science Engineering student at Universidad de los Andes, and I started in 2024. Right now what I find most interesting in the program is web development, but I'm still early on, so I want to explore other areas before deciding on something specific.
       </p>
 
       <figure>
-        <img src="unnamed.png" alt="Foto de Constanza Bustamante">
+        <img src="unnamed.png" alt="Photo of Constanza Bustamante">
         <figcaption>Constanza Bustamante</figcaption>
       </figure>
     </section>
 
-    <section id="habilidades">
-      <h2>Habilidades</h2>
+    <section id="skills">
+      <h2>Skills</h2>
       <ul class="skills">
         <li>Python</li>
         <li>SQL</li>
         <li>JavaScript</li>
-        <li>HTML y CSS</li>
+        <li>HTML and CSS</li>
       </ul>
     </section>
 
-     <section id="proyectos">
-      <h2>Proyectos</h2>
+     <section id="projects">
+      <h2>Projects</h2>
 
-      <div class="grid-proyectos">
+      <div class="grid-projects">
         <article>
-          <h3>Página web para la empresa de mi mamá</h3>
-          <p>Estoy construyendo el sitio web de la empresa de mi mamá, para que tenga presencia online.</p>
+          <h3>Website for my mom's company</h3>
+          <p>I'm building the website for my mom's company, so it can have an online presence.</p>
         </article>
 
         <article>
-          <h3>Página web para el emprendimiento de mi hermano</h3>
-          <p>Estoy haciendo la página web del emprendimiento de mi hermano.</p>
+          <h3>Website for my brother's business</h3>
+          <p>I'm building the website for my brother's business.</p>
         </article>
       </div>
 
       <aside>
-        <p>Estos son proyectos personales, no son trabajos evaluados por la universidad.</p>
+        <p>These are personal projects, not assignments graded by the university.</p>
       </aside>
     </section>
 
+    <section id="courses">
+      <h2>Courses I've taken</h2>
 
-    <section id="contacto">
-      <h2>Contacto</h2>
-      <form>
-        <label for="nombre">Nombre</label>
-        <input type="text" id="nombre" name="nombre" required>
+      <div class="filters">
+        <label for="search">Search</label>
+        <input type="text" id="search" placeholder="Search by course name...">
 
-        <label for="email">Correo</label>
-        <input type="email" id="email" name="email" required>
+        <div class="categories" id="categories">
+          <button type="button" class="chip-category active" data-category="all">All</button>
+          <button type="button" class="chip-category" data-category="math">Math</button>
+          <button type="button" class="chip-category" data-category="programming">Programming</button>
+          <button type="button" class="chip-category" data-category="science">Science</button>
+          <button type="button" class="chip-category" data-category="humanities">Humanities</button>
+          <button type="button" class="chip-category" data-category="other">Other</button>
+        </div>
+      </div>
 
-        <label for="mensaje">Mensaje</label>
-        <textarea id="mensaje" name="mensaje" required></textarea>
+      <ul id="course-list" class="course-list"></ul>
 
-        <button type="submit">Enviar</button>
+      <p id="no-results" class="no-results" hidden>No results found for that filter.</p>
+
+      <form id="add-form" class="add-form">
+        <h3>Add a course</h3>
+
+        <label for="new-name">Course name</label>
+        <input type="text" id="new-name" name="name" required>
+
+        <label for="new-category">Area</label>
+        <select id="new-category" name="category">
+          <option value="math">Math</option>
+          <option value="programming">Programming</option>
+          <option value="science">Science</option>
+          <option value="humanities">Humanities</option>
+          <option value="other">Other</option>
+        </select>
+
+        <label for="new-semester">Semester</label>
+        <input type="text" id="new-semester" name="semester" placeholder="e.g. 2025-2" required>
+
+        <button type="submit">Add</button>
+      </form>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <form id="contact-form" novalidate>
+        <div class="field">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" aria-describedby="error-name">
+          <span id="error-name" class="error" aria-live="polite"></span>
+        </div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" aria-describedby="error-email">
+          <span id="error-email" class="error" aria-live="polite"></span>
+        </div>
+
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" aria-describedby="error-message"></textarea>
+          <span id="error-message" class="error" aria-live="polite"></span>
+        </div>
+
+        <button type="submit">Send</button>
+
+        <p id="contact-success" class="success" role="status" hidden>
+          Thanks! Your message was recorded (there's still no server, so nothing is actually sent anywhere).
+        </p>
       </form>
     </section>
 
@@ -83,13 +140,14 @@
 
   <footer>
     <p>
-      <a href="https://github.com/cvbustamante">Mi GitHub</a>
+      <a href="https://github.com/cvbustamante">My GitHub</a>
       ·
-      <a href="https://github.com/cvbustamante/webtech-lab-01">Repositorio de esta página</a>
+      <a href="https://github.com/cvbustamante/webtech-lab-01">Repository for this page</a>
       ·
       <a href="https://uandes.cl">Universidad de los Andes</a>
     </p>
   </footer>
 
+  <script src="app.js"></script>
 </body>
 </html>
