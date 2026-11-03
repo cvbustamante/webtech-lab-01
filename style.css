@@ -203,6 +203,33 @@ button {
   font-style: italic;
 }
 
+#prices-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.5rem;
+}
+
+#prices-table th,
+#prices-table td {
+  text-align: left;
+  padding: 0.5rem;
+  border-bottom: 1px solid #f48fb1;
+}
+
+.service-lookup {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: 300px;
+}
+
+.service-lookup input {
+  padding: 0.5rem;
+  border: 1px solid #f48fb1;
+  border-radius: 4px;
+}
+
 .add-form {
   margin-top: 1.5rem;
   border-top: 1px solid #f48fb1;

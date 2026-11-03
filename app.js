@@ -1,3 +1,6 @@
+// la api de wheelhouse, tiene que estar corriendo en el puerto 3000
+const API_URL = "http://localhost:3000/api/v1";
+
 let courses = [
   { id: 1, name: "Theology I", category: "humanities", semester: "2024-1" },
   { id: 2, name: "Fundamentals of Chemistry", category: "science", semester: "2024-1" },
@@ -76,7 +79,7 @@ function createCourseItem(course) {
 }
 
 function renderCourses(list) {
-  courseList.innerHTML = "";
+  courseList.replaceChildren();
 
   list.forEach(function (course) {
     const li = createCourseItem(course);
@@ -218,4 +221,90 @@ themeButton.addEventListener("click", function () {
   const isDark = document.body.classList.contains("dark-theme");
   themeButton.setAttribute("aria-pressed", isDark);
   themeButton.textContent = isDark ? "Light mode" : "Dark mode";
+});
+
+const priceFormatter = new Intl.NumberFormat("es-CL", {
+  style: "currency",
+  currency: "CLP",
+  minimumFractionDigits: 0,
+});
+
+function formatPrice(price) {
+  return priceFormatter.format(Number(price));
+}
+
+const pricesStatus = document.querySelector("#prices-status");
+const pricesTable = document.querySelector("#prices-table");
+const pricesBody = document.querySelector("#prices-body");
+
+function createServiceRow(service) {
+  const row = document.createElement("tr");
+
+  const name = document.createElement("td");
+  name.textContent = service.name;
+
+  const price = document.createElement("td");
+  price.textContent = formatPrice(service.price);
+
+  row.append(name, price);
+  return row;
+}
+
+// si la api no responde o no manda json, fetch o json() tiran error y lo maneja quien llama
+async function getFromApi(path) {
+  const response = await fetch(API_URL + path);
+  const body = await response.json();
+  return { ok: response.ok, body: body };
+}
+
+async function loadPrices() {
+  let result;
+
+  try {
+    result = await getFromApi("/services");
+  } catch (error) {
+    pricesStatus.textContent = "The price list is not reachable right now.";
+    return;
+  }
+
+  if (!result.ok) {
+    pricesStatus.textContent = result.body.errors.join(", ");
+    return;
+  }
+
+  pricesBody.replaceChildren(...result.body.map(createServiceRow));
+  pricesTable.hidden = false;
+  pricesStatus.hidden = true;
+}
+
+loadPrices();
+
+const serviceIdInput = document.querySelector("#service-id");
+const serviceLookupButton = document.querySelector("#service-lookup-button");
+const serviceLookupResult = document.querySelector("#service-lookup-result");
+
+serviceLookupButton.addEventListener("click", async function () {
+  const id = serviceIdInput.value.trim();
+  if (!id) return;
+
+  serviceLookupResult.textContent = "Looking up service " + id + "…";
+
+  let result;
+
+  try {
+    result = await getFromApi("/services/" + encodeURIComponent(id));
+  } catch (error) {
+    serviceLookupResult.textContent = "The API is not reachable right now.";
+    return;
+  }
+
+  const body = result.body;
+
+  if (!result.ok) {
+    serviceLookupResult.textContent = body.errors.join(", ");
+    return;
+  }
+
+  serviceLookupResult.textContent =
+    body.name + " — " + formatPrice(body.price) + " — charged on " + body.repairs_count + " repair(s) so far";
 });
